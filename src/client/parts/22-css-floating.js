@@ -41,7 +41,8 @@ body[${GLASS_ATTR}] [role='tooltip'][style*='--turn-preview-center']:not([data-m
  -webkit-backdrop-filter: blur(1px) saturate(1) brightness(1.05);
  backdrop-filter: blur(1px) saturate(1) brightness(1.05);
 }
-body[${GLASS_ATTR}] div:has(> [data-changes-hover-preview="true"]):not([data-mc-glass]) {
+body[${GLASS_ATTR}] div:has(> [data-changes-hover-preview="true"]):not([data-mc-glass]),
+body[${GLASS_ATTR}] div[style*="--dsh-hover-preview-fade"]:has(> div[class$="_hoverContent"]):not([data-mc-glass]) {
 	background-color: color-mix(in srgb, var(--dsw-alias-bg-layer-1, Canvas) 82%, transparent);
 	-webkit-backdrop-filter: blur(1px) saturate(1) brightness(1.05);
 	backdrop-filter: blur(1px) saturate(1) brightness(1.05);
@@ -267,6 +268,7 @@ body[${GLASS_ATTR}] :is(
 	[data-team-panel='true'],
 	[data-mc-portal],
 	div:has(> [data-changes-hover-preview="true"]),
+	div[style*="--dsh-hover-preview-fade"]:has(> div[class$="_hoverContent"]),
 	div:has(> [data-quote-popover])
 ):not(:is(
 	[data-menu-material],
