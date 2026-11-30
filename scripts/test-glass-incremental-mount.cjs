@@ -29,14 +29,15 @@ test('adding a popup applies it immediately without rebuilding the existing comp
 });
 
 test('ordinary refresh reconciles immediately without scheduling a full rebuild', () => {
-  const start = source.indexOf('refresh() {', source.indexOf('const schedule ='));
-  const end = source.indexOf('debug() {', start);
+  const start = source.indexOf('const refresh = (records)', source.indexOf('const schedule ='));
+  const end = source.indexOf('return {', start);
   assert.ok(start >= 0 && end > start);
   let scans = 0, scheduled = 0;
-  const glass = vm.runInNewContext('({' + source.slice(start, end) + '})', {
+  const refresh = vm.runInNewContext(source.slice(start, end) + '\nrefresh;', {
     ro: {}, mountNew() { scans++; }, schedule() { scheduled++; }, sync() {},
+    insideChat: () => false, chatCouldAddGlass: () => false,
   });
-  glass.refresh();
+  refresh();
   assert.equal(scans, 1);
   assert.equal(scheduled, 0);
 });

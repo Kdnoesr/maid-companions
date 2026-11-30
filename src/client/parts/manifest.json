@@ -1,8 +1,8 @@
 {
   "schema": "maid-companions/client-parts@2",
   "target": "lib/client.js",
-  "targetBytes": 1139315,
-  "targetSha256": "f8cc81a87d634b0e65c9f5f317a11b00d0409ee0e941b3c201c65f9b07b4143f",
+  "targetBytes": 1143679,
+  "targetSha256": "92e7dac515904f5595172a5ac85b0432f51f348a5ce2f0bc594da34ebd5b2e54",
   "note": "parts 顶部 //! 头注释由 assemble-client.mjs 剥除后再拼接；禁止手改 parts（资产走 inject-images.mjs）。目标漂移时用 scripts/split-client.mjs 按本表重建。",
   "parts": [
     {
@@ -227,17 +227,17 @@
         "//! Part 40 finishes teardown and exports the client plugin."
       ],
       "headerBytes": 194,
-      "payloadBytes": 6080,
-      "payloadSha256": "3e9386eba57805649ebb191ec42c8c7b7758a5b1f6c1b3a045f1bc463f0c494b",
+      "payloadBytes": 10437,
+      "payloadSha256": "d30a8a584e5a5af1171aa26590435286ccccd4522d3e84a42ecc64831949fc43",
       "startByte": 1113731,
-      "endByte": 1119811,
+      "endByte": 1124168,
       "startLine": 2983,
-      "endLine": 3121
+      "endLine": 3209
     },
     {
       "file": "40-lifecycle-exports.js",
-      "startLine": 3122,
-      "endLine": 3178,
+      "startLine": 3210,
+      "endLine": 3266,
       "asset": false,
       "header": [
         "//! 40-lifecycle-exports：插件生命周期入口与 exports 赋值。",
@@ -249,13 +249,13 @@
       "headerBytes": 440,
       "payloadBytes": 2647,
       "payloadSha256": "cbe7184643c0f0a14462babb559f58e047d7813111a5223a1bd29436a2674577",
-      "startByte": 1119811,
-      "endByte": 1122458
+      "startByte": 1124168,
+      "endByte": 1126815
     },
     {
       "file": "90-dev-harness.js",
-      "startLine": 3179,
-      "endLine": 3509,
+      "startLine": 3267,
+      "endLine": 3597,
       "asset": false,
       "header": [
         "//! 90-dev-harness：本地调试 harness（LG27-HARNESS-BEGIN/END 包裹）。",
@@ -264,10 +264,10 @@
         "//! 发布：构建/交付前必须整段剥离（v09/scripts/check_artifact.mjs 会拒绝无 --allow-harness 的产物）。"
       ],
       "headerBytes": 352,
-      "payloadBytes": 16857,
-      "payloadSha256": "3dc566b9fce0e7419a051cf66911c01aba20125a75aedee53706f7b23798fa82",
-      "startByte": 1122458,
-      "endByte": 1139315
+      "payloadBytes": 16864,
+      "payloadSha256": "4b4af66357776fae81fadf8bfade392c668012ed570e1251f86e52cf77777d02",
+      "startByte": 1126815,
+      "endByte": 1143679
     }
   ],
   "partsHash": "12a15b84a889db15721f46e8a9d373e32337e3f903bd4d68bccc7fc4058e0149"

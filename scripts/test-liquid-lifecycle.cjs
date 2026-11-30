@@ -46,7 +46,7 @@ const context = { document: { body, querySelectorAll: () => [card], createElemen
   ResizeObserver: class {constructor(){observers++} observe(){} unobserve(){} disconnect(){}},
   getComputedStyle:()=>({visibility:'visible',display:'block',position:'static',isolation:'auto',borderTopLeftRadius:'4px'}),
   setTimeout: fakeSetTimeout, clearTimeout: fakeClearTimeout, console, Float32Array, Math,
-  LIQUID:{strength:.8,zoom:0,dispersion:0,bezelPx:24,blurPx:1,saturate:1,brightness:1.05}, LIQUID_FILTER_ID:'test', LIQUID_SELECTOR:'card', LIQUID_RING_MIN_AREA:260000, LIQUID_PIXEL_BUDGET:2000000, LIQUID_RING_WIDTH:28 };
+  LIQUID:{strength:.8,zoom:0,dispersion:0,bezelPx:24,blurPx:1,saturate:1,brightness:1.05}, LIQUID_FILTER_ID:'test', CHAT_SELECTOR: "[data-phase='active'] [data-chat-flow]", LIQUID_SELECTOR:'card', LIQUID_RING_MIN_AREA:260000, LIQUID_PIXEL_BUDGET:2000000, LIQUID_RING_WIDTH:28 };
 vm.createContext(context); vm.runInContext(source.slice(start,end) + ';this.create = createLiquidGlass;', context);
 const liquid = context.create();
 assert.equal(observers,0, 'initially disabled does not install');

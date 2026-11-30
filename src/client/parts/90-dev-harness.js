@@ -81,7 +81,7 @@
 					const changed = [...record.addedNodes, ...record.removedNodes];
 					return changed.length > 0 && changed.every((node) => node.nodeType === 3);
 				});
-				if (!onlyChatText) liquid.refresh();
+				if (!onlyChatText) liquid.refresh(records);
 			});
 			observer.observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-chat-flow", "data-message-bubble", "data-phase", "aria-selected", "data-menu-material", "aria-hidden", "role", "class", "data-composer-card", "aria-modal", "data-context-menu", "data-document-zoom-controls", "data-quote-popover"] });
 
