@@ -11,17 +11,17 @@ const end = source.indexOf('resizeHandler = () =>', start);
 assert.ok(start >= 0 && end > start, 'outer observer filter found in runtime client.js');
 
 function fixture() {
-  let callback, refreshes = 0;
+  let callback, refreshes = 0, forwarded;
   const context = {
     enabledPref: true, observer: null, body: {},
     portraitStore: { getSnapshot: () => true }, glassStore: { getSnapshot: () => true },
     CHAT_SELECTOR: "[data-chat-flow]",
     MutationObserver: class { constructor(cb) { callback = cb; } observe() {} },
     setChatActive() {}, syncVisibility() {}, syncComposerMotion() {},
-    liquid: { refresh() { refreshes++; } },
+    liquid: { refresh(records) { refreshes++; forwarded = Array.from(records); } },
   };
   vm.runInNewContext(source.slice(start, end), context);
-  return { deliver(records) { callback(records); return refreshes; } };
+  return { deliver(records) { callback(records); return refreshes; }, get forwarded() { return forwarded; } };
 }
 
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -84,6 +84,14 @@ test('mixed host and plugin mutations trigger refresh', () => {
   const text = {nodeType: 3, textContent: 'host'};
   assert.equal(fixture().deliver([change([pluginSvg(), text])]), 1);
   assert.equal(fixture().deliver([change([veil]), change([], [element('svg', {}, svgNS)])]), 1);
+});
+test('plugin records outside chat do not contaminate a chat batch', () => {
+  const chat = element('div');
+  chat.closest = () => chat;
+  const host = change([element('p')], [], chat);
+  const harness = fixture();
+  assert.equal(harness.deliver([change([pluginSvg()]), host]), 1);
+  assert.deepEqual(harness.forwarded, [host]);
 });
 test('host attributes trigger refresh', () => {
   for (const attributeName of ['data-phase', 'role', 'class', 'data-menu-material', 'aria-hidden', 'data-composer-card', 'aria-modal', 'data-context-menu'])

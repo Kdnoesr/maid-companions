@@ -17,9 +17,9 @@ const cmds = {mount: 0, bubbles: [], pruned: 0, unmounted: []};
 const instances = new Map();
 function run(records) {
   const refresh = vm.runInNewContext(source.slice(start, end) + '\nrefresh;', {
-    ro: {}, CHAT_SELECTOR: CHAT, LIQUID_SELECTOR: GLASS, instances,
+    ro: {}, CHAT_SELECTOR: CHAT, LIQUID_SELECTOR: GLASS, instances, liveBubbles: new Set(),
     mountNew() { cmds.mount++; },
-    discoverBubbles(roots) { cmds.bubbles.push(roots); },
+    discoverBubbles(roots, changed) { cmds.bubbles.push(Array.from(roots)); cmds.changed = Array.from(changed); },
     pruneDeadInstances() { cmds.pruned++; },
     unmount(el) { cmds.unmounted.push(el); instances.delete(el); },
   });
@@ -61,11 +61,43 @@ test('attribute churn inside chat also takes the fast path', () => {
   assert.equal(cmds.bubbles[0].length, 0);
 });
 
+test('bubble marker changes and removed subtrees are forwarded locally', () => {
+  reset();
+  const node = chatNode(), subtree = el();
+  run([{...record(node, [], 'attributes'), attributeName: 'data-message-bubble'},
+    {...record(node), removedNodes: [subtree]}]);
+  assert.equal(cmds.mount, 0);
+  assert.deepEqual(cmds.bubbles[0], [subtree]);
+  assert.deepEqual(cmds.changed, [node]);
+});
+
+test('removing the chat-flow marker reconciles all targets', () => {
+  reset();
+  run([{...record(chatNode(), [], 'attributes'), attributeName: 'data-chat-flow'}]);
+  assert.equal(cmds.mount, 1);
+});
+
 test('chat mutations that could introduce a glass surface fall back to full refresh', () => {
   reset();
   const menu = el('div', ['glass']);
   run([record(chatNode(), [menu])]);
   assert.equal(cmds.mount, 1, 'new [role=menu] inside chat must be mounted');
+});
+
+test('mounted surfaces losing a role or direct-child marker still reconcile', () => {
+  const surface = chatNode();
+  const marker = el();
+  marker.parentElement = surface;
+  for (const change of [
+    {...record(surface, [], 'attributes'), attributeName: 'role'},
+    {...record(surface), removedNodes: [marker]},
+    {...record(Object.assign(marker, {closest: () => surface}), [], 'attributes'), attributeName: 'class'},
+  ]) {
+    reset();
+    instances.set(surface, {});
+    try { run([change]); assert.equal(cmds.mount, 1); }
+    finally { instances.delete(surface); }
+  }
 });
 
 test('non-chat mutations keep the original full refresh path', () => {
@@ -113,4 +145,40 @@ test('incremental bubble discovery never scans the whole document', () => {
   assert.ok(observedBubbles.has(bubble));
   api.discoverBubbles();
   assert.equal(scanned, 1, 'full path keeps working for install/theme changes');
+});
+
+test('incremental discovery cleans detached descendants and preserves in-chat moves', () => {
+  const start = source.indexOf('const observeBubble =');
+  const end = source.indexOf('const onBubbleIntersection', start);
+  const detached = {isConnected: false};
+  const moved = {isConnected: true, matches: () => true};
+  const addedMarker = {isConnected: true, matches: () => true};
+  const oldMarker = {isConnected: true, matches: () => false};
+  const observedBubbles = new Set([detached, moved, oldMarker]);
+  const liveBubbles = new Set(observedBubbles);
+  const unmounted = [];
+  const discover = vm.runInNewContext(source.slice(start, end) + '\ndiscoverBubbles;', {
+    observedBubbles, liveBubbles, bubbleSelector: '[data-message-bubble]',
+    bubbleObserver: {observe() {}, unobserve() {}}, unmount: node => unmounted.push(node),
+  });
+  discover([{isConnected: false, querySelectorAll: () => [detached, moved]}], [addedMarker, oldMarker]);
+  assert.deepEqual([...observedBubbles], [moved, addedMarker]);
+  assert.deepEqual(unmounted, [detached, oldMarker]);
+});
+
+test('streaming inserts do not revisit previously observed bubbles', () => {
+  const start = source.indexOf('const observeBubble =');
+  const end = source.indexOf('const onBubbleIntersection', start);
+  let checks = 0;
+  const observedBubbles = new Set(Array.from({length: 10000}, () => ({
+    isConnected: true, matches() { checks++; return true; },
+  })));
+  const discover = vm.runInNewContext(source.slice(start, end) + '\ndiscoverBubbles;', {
+    observedBubbles, liveBubbles: new Set(), bubbleSelector: '[data-message-bubble]',
+    bubbleObserver: {observe() {}, unobserve() {}},
+  });
+  for (let i = 0; i < 100; i++) {
+    discover([{nodeType: 1, isConnected: true, matches() { return false; }, querySelectorAll() { return []; }}]);
+  }
+  assert.equal(checks, 0, 'unrelated historical bubbles must not be checked');
 });

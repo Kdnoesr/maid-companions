@@ -11,43 +11,29 @@
 				observedBubbles.add(el);
 				bubbleObserver.observe(el);
 			};
-			// 移除已断开或已不再符合气泡选择器的观察目标（长对话里随 React 回收节点发生）。
-			const pruneBubbles = () => {
-				for (const el of observedBubbles) {
-					if (el.isConnected && el.matches(bubbleSelector)) continue;
-					bubbleObserver.unobserve(el);
-					observedBubbles.delete(el);
-					if (liveBubbles.delete(el)) unmount(el);
-				}
+			const unobserveBubble = (el) => {
+				if (!observedBubbles.delete(el)) return;
+				bubbleObserver.unobserve(el);
+				if (liveBubbles.delete(el)) unmount(el);
 			};
-			/**
-			 * 对账消息气泡观察目标。
-			 * · 无参：全量扫描聊天区（安装、主题切换、非聊天区结构变化时用）；
-			 * · 传 roots：只扫描这批"新增节点子树"，其余只做断开清理。
-			 *   长对话里流式输出会持续插入元素节点，全量 querySelectorAll
-			 *   （尤其是带 :has() 的 LIQUID_SELECTOR）在 3.7 万元素时约 16ms/次，
-			 *   是滚动与打字卡顿的主因；增量路径把每次成本压到与新增节点数成正比。
-			 */
-			const discoverBubbles = (roots) => {
+			const reconcileBubble = (el) => {
+				if (el.isConnected && el.matches(bubbleSelector)) observeBubble(el);
+				else unobserveBubble(el);
+			};
+			const discoverBubbles = (roots, changed = []) => {
 				if (!bubbleObserver) return;
-				if (Array.isArray(roots)) {
+				if (roots) {
+					// Use final DOM state for both added and removed subtrees, including moves.
+					// Query locally by marker so detached descendants can still be cleaned up.
 					for (const root of roots) {
-						if (!root || root.nodeType !== 1) continue;
-						try {
-							if (root.matches(bubbleSelector)) observeBubble(root);
-							const inner = root.querySelectorAll(bubbleSelector);
-							for (const el of inner) observeBubble(el);
-						} catch { /* 忽略跨文档/已断开节点 */ }
+						reconcileBubble(root);
+						for (const el of root.querySelectorAll("[data-message-bubble]")) reconcileBubble(el);
 					}
-					pruneBubbles();
+					for (const el of changed) reconcileBubble(el);
 					return;
 				}
 				const wanted = new Set(document.querySelectorAll(bubbleSelector));
-				for (const el of observedBubbles) if (!wanted.has(el)) {
-					bubbleObserver.unobserve(el);
-					observedBubbles.delete(el);
-					if (liveBubbles.delete(el)) unmount(el);
-				}
+				for (const el of observedBubbles) if (!wanted.has(el)) unobserveBubble(el);
 				for (const el of wanted) observeBubble(el);
 			};
 			const onBubbleIntersection = (entries, observer) => {
@@ -102,17 +88,22 @@
 			// 而 collectTargets() 的 LIQUID_SELECTOR 带 :has()，实测 7k 元素 2.3ms、
 			// 37k 元素 16ms —— 每次结构变化都全量扫一遍正是长对话卡顿的主因。
 			// 这里先做一次极廉价的分类：确认只涉及聊天区、且新增子树里没有候选面，
-			// 就只对账气泡（成本与新增节点数成正比），不做全量扫描。
+			// 就只对账变更子树及资格变更的气泡，不遍历历史气泡或全页。
 			const insideChat = (records) => {
 				if (!Array.isArray(records) || records.length === 0) return false;
 				for (const r of records) {
 					if (r.type !== "childList" && r.type !== "attributes") return false;
+					if (r.attributeName === "data-chat-flow" || r.attributeName === "data-phase") return false;
 					if (!r.target || !r.target.closest || !r.target.closest(CHAT_SELECTOR)) return false;
 				}
 				return true;
 			};
 			const chatCouldAddGlass = (records) => {
+				const mountedSurface = el => instances.has(el) && !liveBubbles.has(el);
 				for (const r of records) {
+					// These :has() selectors depend on direct children. A mounted
+					// surface may have stopped matching after a child or marker was removed.
+					if (mountedSurface(r.target) || (r.type === "attributes" && mountedSurface(r.target.parentElement))) return true;
 					const nodes = r.type === "childList" ? r.addedNodes : (r.target ? [r.target] : []);
 					for (const node of nodes) {
 						if (!node || node.nodeType !== 1) continue;
@@ -162,12 +153,16 @@
 				try {
 					if (ro === null) return;
 					if (insideChat(records) && !chatCouldAddGlass(records)) {
-						const added = [];
+						const roots = new Set(), changed = new Set();
 						for (const r of records) {
-							if (r.type !== "childList") continue;
-							for (const n of r.addedNodes) if (n.nodeType === 1) added.push(n);
+							if (r.type === "childList") {
+								for (const node of r.addedNodes) if (node.nodeType === 1) roots.add(node);
+								for (const node of r.removedNodes) if (node.nodeType === 1) roots.add(node);
+							} else if (["data-message-bubble", "data-composer-card", "data-menu-material", "role"].includes(r.attributeName)) {
+								changed.add(r.target);
+							}
 						}
-						discoverBubbles(added);
+						discoverBubbles(roots, changed);
 						pruneDeadInstances();
 						return;
 					}

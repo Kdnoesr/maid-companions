@@ -52,21 +52,18 @@
 				}
 				return false;
 			};
-			const onlyOwnMutations = (records) => {
-				if (records.length === 0) return true;
-				for (const r of records) {
-					if (r.type !== "childList") return false;   // 属性变化照旧处理
-					if (isOwnNode(r.target)) continue;
-					let n = 0;
-					for (const x of r.addedNodes) { n++; if (!isOwnNode(x)) return false; }
-					for (const x of r.removedNodes) { n++; if (!isOwnNode(x)) return false; }
-					if (n === 0) return false;
-				}
-				return true;
+			const isOwnMutation = (record) => {
+				if (isOwnNode(record.target)) return true;
+				if (record.type !== "childList") return false;
+				const { addedNodes, removedNodes } = record;
+				return addedNodes.length + removedNodes.length > 0 &&
+					Array.prototype.every.call(addedNodes, isOwnNode) &&
+					Array.prototype.every.call(removedNodes, isOwnNode);
 			};
-			observer = new MutationObserver((records) => {
+			observer = new MutationObserver((batch) => {
 				if (!enabledPref) return;
-				if (onlyOwnMutations(records)) return;   // 自己的 DOM 变动不触发重算
+				const records = batch.filter(record => !isOwnMutation(record));
+				if (!records.length) return;
 				if (portraitStore.getSnapshot()) {
 					setChatActive();
 					syncVisibility();
