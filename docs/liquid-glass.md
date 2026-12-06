@@ -7,18 +7,13 @@
 
 ## 一、学习来源
 
-| 来源 | 用途 |
+| 参考资料 | 用途 |
 | --- | --- |
-| `D:\下载\index.html`（本地，674 行，纯 CSS+SVG 无依赖） | **主实现参考**：SDF 位移贴图 + feImage/feDisplacementMap + `backdrop-filter: url()` |
-| <https://liunian.js.org/posts/liquid-glass/> | 印证关键限制：用了 `backdrop-filter` svg，仅 PC 新版 Chrome/Edge 可用 |
-| <https://forum.cocos.org/t/topic/171941> | **原理最完整**：斯涅尔定律、位移向量场、色散、轮廓光的着色器实现 |
-| <https://github.com/rdev/liquid-glass-react>（经 jsDelivr 读 README） | 特性清单：色差、elasticity、`overLight`、`mode: standard/polar/prominent/shader` |
-| <https://developer.apple.com/documentation/technologyoverviews/liquid-glass> | 官方定性（见下） |
-
-> ⚠️ 本机 hosts 把 github.com / raw.githubusercontent.com 等全部指向 127.0.0.1，
-> 读 GitHub 仓库需改用 **jsDelivr**：`https://cdn.jsdelivr.net/gh/<owner>/<repo>/<path>`。
-> Apple 文档是 JS 渲染的，`web_fetch` 只能拿到标题；改用它的 JSON API：
-> `https://developer.apple.com/tutorials/data/documentation/<path>.json`。
+| 早期独立 HTML 原型（未收录于本仓库） | 用 CSS 和 SVG 滤镜验证折射方案：用有符号距离场（SDF）生成位移贴图，再通过 `feImage`、`feDisplacementMap` 和 `backdrop-filter: url()` 扭曲背景。插件使用的贴图生成逻辑见 [材质引擎源码](../src/client/parts/32-material-engine-core.js)。 |
+| [流年：液态玻璃](https://liunian.js.org/posts/liquid-glass/) | 了解 SVG 滤镜用于 `backdrop-filter` 时的浏览器兼容性限制。 |
+| [Cocos 中文社区：液态玻璃着色器教程](https://forum.cocos.org/t/topic/171941) | 参考斯涅尔定律、位移向量场、色散和轮廓光的着色器实现。 |
+| [liquid-glass-react](https://github.com/rdev/liquid-glass-react) | 对照其他实现的可选效果：色散、弹性形变、`overLight` 和不同渲染模式。 |
+| [Apple：Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/liquid-glass) | 设计参考：背景透镜效果、内容透出和文字可读性。 |
 
 ### Apple 官方定性（原文）
 
@@ -155,7 +150,9 @@ box-shadow:
 
 ⚠️ `box-shadow` 是**整体替换**，必须写回 `--dsw-elevation-soft`，否则丢卡片自身描边。
 
-### 参数对齐 demo 面板（`D:\下载\index.html` L661-665）
+### 早期原型的调节参数
+
+以下范围来自早期原型，用来说明各滑块控制的效果，不是插件设置界面提供的选项。
 
 | demo 滑块 | 范围 | 对应 |
 | --- | --- | --- |

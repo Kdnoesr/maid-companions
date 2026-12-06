@@ -1,6 +1,6 @@
 # 左右鯨魚娘女僕
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md)
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md)
 
 [![npm](https://img.shields.io/npm/v/@kdnoesr/maid-companions?label=npm)](https://www.npmjs.com/package/@kdnoesr/maid-companions)
 
@@ -51,7 +51,7 @@ dsh plugin --profile desktop add @kdnoesr/maid-companions@0.7.0 --registry=https
 
 ## 開發
 
-編輯 [原始碼分片](src/client/parts/README.md)，再重新產生用戶端檔案。技術細節請參閱 [液態玻璃](docs/liquid-glass.md) 與 [浮層涵蓋範圍](docs/overlay-surfaces.md)。
+編輯 [原始碼分片](src/client/parts/README.md)，再重新產生用戶端檔案。折射原理、實作與公開參考資料請見 [液態玻璃技術說明](docs/liquid-glass.md) 與 [浮層涵蓋範圍](docs/overlay-surfaces.md)。
 
 ```sh
 node scripts/rebuild-parts.mjs

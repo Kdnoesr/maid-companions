@@ -1,6 +1,6 @@
 # Maid Companions
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md)
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md)
 
 [![npm](https://img.shields.io/npm/v/@kdnoesr/maid-companions?label=npm)](https://www.npmjs.com/package/@kdnoesr/maid-companions)
 
@@ -51,7 +51,7 @@ The package declares support for DSH `>=0.2.0-rc.2 <0.3.0`. Refraction depends o
 
 ## Development
 
-Edit the [client source parts](src/client/parts/README.md) and rebuild the client bundle. See the [Liquid Glass notes](docs/liquid-glass.md) and [overlay coverage](docs/overlay-surfaces.md) for implementation details.
+Edit the [client source parts](src/client/parts/README.md) and rebuild the client bundle. For the refraction method and public references, see the [Liquid Glass technical notes](docs/liquid-glass.md) and [overlay coverage](docs/overlay-surfaces.md) for implementation details.
 
 ```sh
 node scripts/rebuild-parts.mjs
