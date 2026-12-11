@@ -1,8 +1,8 @@
 {
   "schema": "maid-companions/client-parts@2",
   "target": "lib/client.js",
-  "targetBytes": 1143638,
-  "targetSha256": "18006bdd86c4211196c0354fc36eb112e05620014d47a3c9d94eab9c5a6590d9",
+  "targetBytes": 1143562,
+  "targetSha256": "5f9e73c27a54f57457ea64c400ba424d53cce80a97db868d94f985158d4f413a",
   "note": "parts 顶部 //! 头注释由 assemble-client.mjs 剥除后再拼接；禁止手改 parts（资产走 inject-images.mjs）。目标漂移时用 scripts/split-client.mjs 按本表重建。",
   "parts": [
     {
@@ -105,10 +105,10 @@
         "//!       LIQUID_RING_MIN_AREA=260000 闸门说明（31-material-constants.js）。"
       ],
       "headerBytes": 474,
-      "payloadBytes": 29080,
-      "payloadSha256": "c0be8169bb184f9d6202148a795529658defc244c12d287c1dbfc198e9e7eb3c",
+      "payloadBytes": 29004,
+      "payloadSha256": "77bfc2ac1559fb212ca0fc15d212201e3c4bb550e2caba75294d186650e680f7",
       "startByte": 955470,
-      "endByte": 984550
+      "endByte": 984474
     },
     {
       "file": "23-css-controls.js",
@@ -124,8 +124,8 @@
       "headerBytes": 372,
       "payloadBytes": 13629,
       "payloadSha256": "a0c9fe124b3f3b29c472e9e5c4ba5292c4823b23fdfd53d743b382a8172f45a4",
-      "startByte": 984550,
-      "endByte": 998179
+      "startByte": 984474,
+      "endByte": 998103
     },
     {
       "file": "24-css-tokens-legacy.js",
@@ -141,8 +141,8 @@
       "headerBytes": 392,
       "payloadBytes": 10598,
       "payloadSha256": "897e7f663052ca23c72cdeda0fac7b9f637bd9fdf13e06e1d545329b361240d4",
-      "startByte": 998179,
-      "endByte": 1008777
+      "startByte": 998103,
+      "endByte": 1008701
     },
     {
       "file": "30-settings-stage.js",
@@ -159,8 +159,8 @@
       "headerBytes": 401,
       "payloadBytes": 9954,
       "payloadSha256": "b3d9049591653c433d629753d7b1a356140fb1f10aedfae10fab15227445d141",
-      "startByte": 1008777,
-      "endByte": 1018731
+      "startByte": 1008701,
+      "endByte": 1018655
     },
     {
       "file": "31-material-constants.js",
@@ -178,8 +178,8 @@
       "headerBytes": 519,
       "payloadBytes": 15444,
       "payloadSha256": "b8ca8a5e11b8bb1361aef4d16665501a525c5e2e7aa783c19ce22eca04b61755",
-      "startByte": 1018731,
-      "endByte": 1034175
+      "startByte": 1018655,
+      "endByte": 1034099
     },
     {
       "file": "32-material-engine-core.js",
@@ -199,8 +199,8 @@
       "headerBytes": 760,
       "payloadBytes": 54444,
       "payloadSha256": "9bbdd88f9cba1bdb6ebf35d0c3d7addb117c335e01be9719cf17bd8e68896d0e",
-      "startByte": 1034175,
-      "endByte": 1088619
+      "startByte": 1034099,
+      "endByte": 1088543
     },
     {
       "file": "33-engine-rim-apply.js",
@@ -215,8 +215,8 @@
       "headerBytes": 170,
       "payloadBytes": 25102,
       "payloadSha256": "112c24941f738f16544740efc0ab958f34822c507124122b804c092913dd4f2c",
-      "startByte": 1088619,
-      "endByte": 1113721
+      "startByte": 1088543,
+      "endByte": 1113645
     },
     {
       "file": "34-engine-observers.js",
@@ -229,8 +229,8 @@
       "headerBytes": 194,
       "payloadBytes": 10492,
       "payloadSha256": "6a013ce1214e23586dce484e0a51b56999f091101738126a1c863b61b75ba09d",
-      "startByte": 1113721,
-      "endByte": 1124213,
+      "startByte": 1113645,
+      "endByte": 1124137,
       "startLine": 2984,
       "endLine": 3205
     },
@@ -249,8 +249,8 @@
       "headerBytes": 440,
       "payloadBytes": 2647,
       "payloadSha256": "cbe7184643c0f0a14462babb559f58e047d7813111a5223a1bd29436a2674577",
-      "startByte": 1124213,
-      "endByte": 1126860
+      "startByte": 1124137,
+      "endByte": 1126784
     },
     {
       "file": "90-dev-harness.js",
@@ -266,8 +266,8 @@
       "headerBytes": 352,
       "payloadBytes": 16778,
       "payloadSha256": "da41f40a4a73c62383f97520ea7d3e5e67f6d9ea9fa33bb96ef2d75e6f983444",
-      "startByte": 1126860,
-      "endByte": 1143638
+      "startByte": 1126784,
+      "endByte": 1143562
     }
   ],
   "partsHash": "12a15b84a889db15721f46e8a9d373e32337e3f903bd4d68bccc7fc4058e0149"
