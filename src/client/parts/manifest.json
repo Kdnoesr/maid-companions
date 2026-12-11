@@ -1,8 +1,8 @@
 {
   "schema": "maid-companions/client-parts@2",
   "target": "lib/client.js",
-  "targetBytes": 1143648,
-  "targetSha256": "1e553cf65e5a5439e7ad5804b4a2fdfadaebe3c270949a23175c7943d02335ac",
+  "targetBytes": 1143638,
+  "targetSha256": "18006bdd86c4211196c0354fc36eb112e05620014d47a3c9d94eab9c5a6590d9",
   "note": "parts 顶部 //! 头注释由 assemble-client.mjs 剥除后再拼接；禁止手改 parts（资产走 inject-images.mjs）。目标漂移时用 scripts/split-client.mjs 按本表重建。",
   "parts": [
     {
@@ -95,7 +95,7 @@
     {
       "file": "22-css-floating.js",
       "startLine": 613,
-      "endLine": 1029,
+      "endLine": 1028,
       "asset": false,
       "header": [
         "//! 22-css-floating：STAGE_CSS 第 3 块 —— 浮层/菜单/弹窗/气泡/面板样式。",
@@ -105,15 +105,15 @@
         "//!       LIQUID_RING_MIN_AREA=260000 闸门说明（31-material-constants.js）。"
       ],
       "headerBytes": 474,
-      "payloadBytes": 29251,
-      "payloadSha256": "6f0b2a6220899d3566edc8f9ba149ea88592f80529dd6321d0e7a81d035f3202",
+      "payloadBytes": 29080,
+      "payloadSha256": "c0be8169bb184f9d6202148a795529658defc244c12d287c1dbfc198e9e7eb3c",
       "startByte": 955470,
-      "endByte": 984721
+      "endByte": 984550
     },
     {
       "file": "23-css-controls.js",
-      "startLine": 1030,
-      "endLine": 1241,
+      "startLine": 1029,
+      "endLine": 1240,
       "asset": false,
       "header": [
         "//! 23-css-controls：STAGE_CSS 第 4 块 —— v0.4.9 玻璃面控件材质。",
@@ -124,13 +124,13 @@
       "headerBytes": 372,
       "payloadBytes": 13629,
       "payloadSha256": "a0c9fe124b3f3b29c472e9e5c4ba5292c4823b23fdfd53d743b382a8172f45a4",
-      "startByte": 984721,
-      "endByte": 998350
+      "startByte": 984550,
+      "endByte": 998179
     },
     {
       "file": "24-css-tokens-legacy.js",
-      "startLine": 1242,
-      "endLine": 1395,
+      "startLine": 1241,
+      "endLine": 1394,
       "asset": false,
       "header": [
         "//! 24-css-tokens-legacy：STAGE_CSS 第 5 块 —— 静音规则、页面级玻璃、模板收尾。",
@@ -141,13 +141,13 @@
       "headerBytes": 392,
       "payloadBytes": 10598,
       "payloadSha256": "897e7f663052ca23c72cdeda0fac7b9f637bd9fdf13e06e1d545329b361240d4",
-      "startByte": 998350,
-      "endByte": 1008948
+      "startByte": 998179,
+      "endByte": 1008777
     },
     {
       "file": "30-settings-stage.js",
-      "startLine": 1396,
-      "endLine": 1565,
+      "startLine": 1395,
+      "endLine": 1564,
       "asset": false,
       "header": [
         "//! 30-settings-stage：STAGE_CSS 收尾 + 设置面板 + 启用状态存储 + 舞台创建。",
@@ -159,13 +159,13 @@
       "headerBytes": 401,
       "payloadBytes": 9954,
       "payloadSha256": "b3d9049591653c433d629753d7b1a356140fb1f10aedfae10fab15227445d141",
-      "startByte": 1008948,
-      "endByte": 1018902
+      "startByte": 1008777,
+      "endByte": 1018731
     },
     {
       "file": "31-material-constants.js",
-      "startLine": 1566,
-      "endLine": 1741,
+      "startLine": 1565,
+      "endLine": 1740,
       "asset": false,
       "header": [
         "//! 31-material-constants：玻璃材质参数表（唯一调参入口）。",
@@ -178,12 +178,12 @@
       "headerBytes": 519,
       "payloadBytes": 15444,
       "payloadSha256": "b8ca8a5e11b8bb1361aef4d16665501a525c5e2e7aa783c19ce22eca04b61755",
-      "startByte": 1018902,
-      "endByte": 1034346
+      "startByte": 1018731,
+      "endByte": 1034175
     },
     {
       "file": "32-material-engine-core.js",
-      "startLine": 1742,
+      "startLine": 1741,
       "endLine": 2600,
       "asset": false,
       "header": [
@@ -197,15 +197,15 @@
         "//!       function createLiquidGlass() {，本轮不做语义重构（TODO 见 parts/README.md）。"
       ],
       "headerBytes": 760,
-      "payloadBytes": 54376,
-      "payloadSha256": "5b23546abf2a0d41b885a06f1264237cae8c6307af1e3fa25e7decf7894e64b1",
-      "startByte": 1034346,
-      "endByte": 1088722
+      "payloadBytes": 54444,
+      "payloadSha256": "9bbdd88f9cba1bdb6ebf35d0c3d7addb117c335e01be9719cf17bd8e68896d0e",
+      "startByte": 1034175,
+      "endByte": 1088619
     },
     {
       "file": "33-engine-rim-apply.js",
       "startLine": 2601,
-      "endLine": 2982,
+      "endLine": 2983,
       "asset": false,
       "header": [
         "//! Per-element liquid glass material application.",
@@ -213,10 +213,10 @@
         "//! Shares the createLiquidGlass closure with part 34."
       ],
       "headerBytes": 170,
-      "payloadBytes": 25009,
-      "payloadSha256": "d74abc87b6fa7da9b6b7ff50d364dffcc196f6e9fc4c0495d20085387d068d4e",
-      "startByte": 1088722,
-      "endByte": 1113731
+      "payloadBytes": 25102,
+      "payloadSha256": "112c24941f738f16544740efc0ab958f34822c507124122b804c092913dd4f2c",
+      "startByte": 1088619,
+      "endByte": 1113721
     },
     {
       "file": "34-engine-observers.js",
@@ -229,15 +229,15 @@
       "headerBytes": 194,
       "payloadBytes": 10492,
       "payloadSha256": "6a013ce1214e23586dce484e0a51b56999f091101738126a1c863b61b75ba09d",
-      "startByte": 1113731,
-      "endByte": 1124223,
-      "startLine": 2983,
-      "endLine": 3204
+      "startByte": 1113721,
+      "endByte": 1124213,
+      "startLine": 2984,
+      "endLine": 3205
     },
     {
       "file": "40-lifecycle-exports.js",
-      "startLine": 3205,
-      "endLine": 3261,
+      "startLine": 3206,
+      "endLine": 3262,
       "asset": false,
       "header": [
         "//! 40-lifecycle-exports：插件生命周期入口与 exports 赋值。",
@@ -249,13 +249,13 @@
       "headerBytes": 440,
       "payloadBytes": 2647,
       "payloadSha256": "cbe7184643c0f0a14462babb559f58e047d7813111a5223a1bd29436a2674577",
-      "startByte": 1124223,
-      "endByte": 1126870
+      "startByte": 1124213,
+      "endByte": 1126860
     },
     {
       "file": "90-dev-harness.js",
-      "startLine": 3262,
-      "endLine": 3589,
+      "startLine": 3263,
+      "endLine": 3590,
       "asset": false,
       "header": [
         "//! 90-dev-harness：本地调试 harness（LG27-HARNESS-BEGIN/END 包裹）。",
@@ -266,8 +266,8 @@
       "headerBytes": 352,
       "payloadBytes": 16778,
       "payloadSha256": "da41f40a4a73c62383f97520ea7d3e5e67f6d9ea9fa33bb96ef2d75e6f983444",
-      "startByte": 1126870,
-      "endByte": 1143648
+      "startByte": 1126860,
+      "endByte": 1143638
     }
   ],
   "partsHash": "12a15b84a889db15721f46e8a9d373e32337e3f903bd4d68bccc7fc4058e0149"

@@ -61,11 +61,10 @@ body[${GLASS_ATTR}] [data-document-zoom-controls]:not([data-menu-material='trans
 	backdrop-filter: blur(1px) saturate(1) brightness(1.05);
 }
 
-/* 任务面板：它用**自己的** token --dsw-specific-tip 上色，不是 specific-menu。
-   铁则：只降 alpha、保留原 token 的色相，绝不换成别的 token（换 token 就会变色）。
-   放在上面那条之后，同特异度下后者生效，覆盖掉 specific-menu 的底色。 */
+/* The dock overlaps scrolling text. Keep its fill readable with or without SVG refraction. */
 body[${GLASS_ATTR}] :is([data-testid='todo-panel'], .lXshSW_root):not([data-menu-material='translucent'] *) {
-	background-color: color-mix(in srgb, var(--dsw-specific-tip, #353638) 40%, transparent);
+	--mc-todo-fill: color-mix(in srgb, var(--dsw-alias-bg-layer-1, Canvas) 92%, transparent);
+	background-color: var(--mc-todo-fill);
 	-webkit-backdrop-filter: blur(1px) saturate(1) brightness(1.05);
 	backdrop-filter: blur(1px) saturate(1) brightness(1.05);
 }

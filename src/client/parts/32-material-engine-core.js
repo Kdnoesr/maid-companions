@@ -52,6 +52,7 @@
 				if (role === "menu" || role === "tree" || role === "listbox" || role === "tooltip") return "float";
 				if (el.hasAttribute("data-menu-material") || el.hasAttribute("data-trigger-menu")) return "float";
 				if (el.hasAttribute("data-document-zoom-controls")) return "float";
+				if (el.matches?.("[data-testid='todo-panel']")) return "float";
 				if (el.hasAttribute("data-dsh-bottom-panel")) return "float";
 				if (el.hasAttribute("data-mc-portal")) return "float";
 				if (el.matches?.("div:has(> [data-changes-hover-preview='true'])") ||

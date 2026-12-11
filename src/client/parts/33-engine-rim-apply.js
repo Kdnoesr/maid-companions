@@ -335,13 +335,14 @@
 							const frost = ensureLayer(el, inst, "frost", "data-mc-frost", material, radius);
 							frostVars(frost, layerStyles(inst, "frost"), w, h, tintValue);
 						}
-					} else if (el.hasAttribute("data-composer-card") || el.matches("[role='tooltip'][style*='--turn-preview-center']")) {
+					} else if (isComposer || el.matches("[role='tooltip'][style*='--turn-preview-center'], [data-testid='todo-panel']")) {
 						// The same recipe moves to a separate paint layer while the trigger menu is open.
 						if (isComposer) writeStyle(inst.styles, el, "--mc-composer-filter", value);
 						try { el.setAttribute("data-mc-glass", ""); } catch { /* 忽略 */ }
 						writeStyle(inst.styles, el, "backdrop-filter", value);
 						writeStyle(inst.styles, el, "-webkit-backdrop-filter", value);
-						writeStyle(inst.styles, el, "background-color", "transparent", "important");
+						const fill = el.matches("[data-testid='todo-panel']") ? "var(--mc-todo-fill)" : "transparent";
+						writeStyle(inst.styles, el, "background-color", fill, "important");
 						dropLayers(inst);
 					} else {
 						// v0.13.0：非 material 面（用户气泡/确认框/团队面板/子智能体树/引用预览…）
