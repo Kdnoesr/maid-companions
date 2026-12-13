@@ -12,16 +12,17 @@ assert.ok(start >= 0 && end > start, 'outer observer filter found in runtime cli
 
 function fixture() {
   let callback, refreshes = 0, forwarded;
+  let syncs = 0;
   const context = {
     enabledPref: true, observer: null, body: {},
     portraitStore: { getSnapshot: () => true }, glassStore: { getSnapshot: () => true },
     CHAT_SELECTOR: "[data-chat-flow]",
     MutationObserver: class { constructor(cb) { callback = cb; } observe() {} },
-    setChatActive() {}, syncVisibility() {}, syncComposerMotion() {},
+    setChatActive() { syncs++; }, syncVisibility() { syncs++; }, syncComposerMotion() { syncs++; },
     liquid: { refresh(records) { refreshes++; forwarded = Array.from(records); } },
   };
   vm.runInNewContext(source.slice(start, end), context);
-  return { deliver(records) { callback(records); return refreshes; }, get forwarded() { return forwarded; } };
+  return { deliver(records) { callback(records); return refreshes; }, get forwarded() { return forwarded; }, get syncs() { return syncs; } };
 }
 
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -58,7 +59,9 @@ test('chat text batches skip refresh, but structural changes still trigger it', 
   const structural = change([element('div')], [], chatNode);
   const harness = fixture();
   for (let i = 0; i < 100; i++) assert.equal(harness.deliver([text]), 0);
+  assert.equal(harness.syncs, 0, "text updates must leave the stage and motion alone");
   assert.equal(harness.deliver([text, structural]), 1);
+  assert.equal(harness.syncs, 3);
 });
 test('host SVG additions and removals trigger refresh', () => {
   const svg = element('svg', {}, svgNS);

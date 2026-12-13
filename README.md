@@ -47,7 +47,7 @@ dsh plugin --profile desktop add @kdnoesr/maid-companions@0.7.0 --registry=https
 
 ## 兼容性与排查
 
-包清单声明 DSH `>=0.2.0-rc.2 <0.3.0`。折射取决于浏览器的滤镜支持和硬件加速。如果滚动不顺畅，可以单独关闭液态玻璃。请在同一个 profile 中只启用本插件或 `maid-atelier` 皮肤的其中一个。
+包清单声明 DSH `>=0.2.0-rc.2 <0.3.0-0 || ^0.3.0-rc.1`。折射取决于浏览器的滤镜支持和硬件加速。如果滚动不顺畅，可以单独关闭液态玻璃。请在同一个 profile 中只启用本插件或 `maid-atelier` 皮肤的其中一个。
 
 ## 开发
 

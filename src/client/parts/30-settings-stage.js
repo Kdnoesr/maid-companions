@@ -115,7 +115,7 @@
 			// 用持久对话列（centerCol / data-pane=conversation）作为舞台宿主：
 			// 跨会话/跨阶段不卸载，保证动画对象稳定、620ms 高度过渡能驱动，
 			// 并与 maid-atelier 的做法一致。列背景已转透明，立绘能透出。
-			return document.querySelector(ROOT_SELECTOR);
+			return document.querySelector(ROOT_SELECTOR) ?? document.querySelector("[data-slot='main.conversation'] [data-phase]");
 		}
 		function ensureStage(stage) {
 			const root = findRoot();

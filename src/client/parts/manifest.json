@@ -1,8 +1,8 @@
 {
   "schema": "maid-companions/client-parts@2",
   "target": "lib/client.js",
-  "targetBytes": 1143562,
-  "targetSha256": "5f9e73c27a54f57457ea64c400ba424d53cce80a97db868d94f985158d4f413a",
+  "targetBytes": 1134135,
+  "targetSha256": "0eb847035167e1fbb77fd6018f6d98cfcf0ee3229bddcc94c4b1c5641154e4c1",
   "note": "parts 顶部 //! 头注释由 assemble-client.mjs 剥除后再拼接；禁止手改 parts（资产走 inject-images.mjs）。目标漂移时用 scripts/split-client.mjs 按本表重建。",
   "parts": [
     {
@@ -157,10 +157,10 @@
         "//! 依赖：STAGE_CSS（20-24 块）；被 40-lifecycle-exports 的 apply() 调用。"
       ],
       "headerBytes": 401,
-      "payloadBytes": 9954,
-      "payloadSha256": "b3d9049591653c433d629753d7b1a356140fb1f10aedfae10fab15227445d141",
+      "payloadBytes": 10028,
+      "payloadSha256": "9a77bb29dd8d18fba777a977f3bb5d7dffb681621acca1bec6abf5af08119944",
       "startByte": 1008701,
-      "endByte": 1018655
+      "endByte": 1018729
     },
     {
       "file": "31-material-constants.js",
@@ -178,8 +178,8 @@
       "headerBytes": 519,
       "payloadBytes": 15444,
       "payloadSha256": "b8ca8a5e11b8bb1361aef4d16665501a525c5e2e7aa783c19ce22eca04b61755",
-      "startByte": 1018655,
-      "endByte": 1034099
+      "startByte": 1018729,
+      "endByte": 1034173
     },
     {
       "file": "32-material-engine-core.js",
@@ -199,8 +199,8 @@
       "headerBytes": 760,
       "payloadBytes": 54444,
       "payloadSha256": "9bbdd88f9cba1bdb6ebf35d0c3d7addb117c335e01be9719cf17bd8e68896d0e",
-      "startByte": 1034099,
-      "endByte": 1088543
+      "startByte": 1034173,
+      "endByte": 1088617
     },
     {
       "file": "33-engine-rim-apply.js",
@@ -215,8 +215,8 @@
       "headerBytes": 170,
       "payloadBytes": 25102,
       "payloadSha256": "112c24941f738f16544740efc0ab958f34822c507124122b804c092913dd4f2c",
-      "startByte": 1088543,
-      "endByte": 1113645
+      "startByte": 1088617,
+      "endByte": 1113719
     },
     {
       "file": "34-engine-observers.js",
@@ -229,8 +229,8 @@
       "headerBytes": 194,
       "payloadBytes": 10492,
       "payloadSha256": "6a013ce1214e23586dce484e0a51b56999f091101738126a1c863b61b75ba09d",
-      "startByte": 1113645,
-      "endByte": 1124137,
+      "startByte": 1113719,
+      "endByte": 1124211,
       "startLine": 2984,
       "endLine": 3205
     },
@@ -249,13 +249,13 @@
       "headerBytes": 440,
       "payloadBytes": 2647,
       "payloadSha256": "cbe7184643c0f0a14462babb559f58e047d7813111a5223a1bd29436a2674577",
-      "startByte": 1124137,
-      "endByte": 1126784
+      "startByte": 1124211,
+      "endByte": 1126858
     },
     {
       "file": "90-dev-harness.js",
       "startLine": 3263,
-      "endLine": 3590,
+      "endLine": 3417,
       "asset": false,
       "header": [
         "//! 90-dev-harness：本地调试 harness（LG27-HARNESS-BEGIN/END 包裹）。",
@@ -264,10 +264,10 @@
         "//! 发布：构建/交付前必须整段剥离（v09/scripts/check_artifact.mjs 会拒绝无 --allow-harness 的产物）。"
       ],
       "headerBytes": 352,
-      "payloadBytes": 16778,
-      "payloadSha256": "da41f40a4a73c62383f97520ea7d3e5e67f6d9ea9fa33bb96ef2d75e6f983444",
-      "startByte": 1126784,
-      "endByte": 1143562
+      "payloadBytes": 7277,
+      "payloadSha256": "0d916aa37697faa64674b3064e50d75c9bf3c0dfcff6e75c506faae01586870b",
+      "startByte": 1126858,
+      "endByte": 1134135
     }
   ],
   "partsHash": "12a15b84a889db15721f46e8a9d373e32337e3f903bd4d68bccc7fc4058e0149"
