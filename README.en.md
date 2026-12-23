@@ -47,7 +47,9 @@ Open Settings → General and find the plugin row labeled “左右鲸鱼娘女�
 
 ## Compatibility and troubleshooting
 
-The package declares support for DSH `>=0.2.0-rc.2 <0.3.0-0 || ^0.3.0-rc.1`. Refraction depends on browser filter support and hardware acceleration. If scrolling feels sluggish, turn off Liquid Glass and keep the portraits on. Enable either this plugin or the `maid-atelier` skin in a given profile.
+The package declares support for DSH `>=0.2.0-rc.2 <0.3.0-0 || ^0.3.0-rc.1 || ^0.4.0-alpha.1`. Refraction depends on browser filter support and hardware acceleration. If scrolling feels sluggish, turn off Liquid Glass and keep the portraits on. Enable either this plugin or the `maid-atelier` skin in a given profile.
+
+When using DSH 0.4, make sure the installed package’s `engines.dsh` includes your version. npm 0.7.0 does not include this compatibility update. If you installed a local link, restart DSH after updating the source code.
 
 ## Development
 
